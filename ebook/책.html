@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>나딤이라고 불러 줘</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Do+Hyeon&family=Gaegu:wght@700&family=Gowun+Batang:wght@400;700&display=block">
+<style>
+@page{size:152mm 217mm;margin:0}*{box-sizing:border-box}
+body{margin:0;background:#fffdf8;color:#2a2522;font:12pt/1.92 'Gowun Batang',serif;word-break:keep-all;overflow-wrap:break-word;-webkit-print-color-adjust:exact}
+.pg{position:relative;width:152mm;height:217mm;overflow:hidden;break-after:page;background:#fffdf8}.pg:last-child{break-after:auto}
+.pg>img.full{position:absolute;inset:0;width:100%;height:100%}
+.in{position:absolute;left:21mm;right:21mm;top:22mm;height:170mm}
+.no{position:absolute;bottom:10.5mm;font:8.6pt 'Do Hyeon';color:#8a7a6c}.pg.l .no{left:21mm}.pg.r .no{right:21mm}
+.in p{margin:0;text-indent:1em;text-align:justify}.in p.cont{text-indent:0}.in p.split{text-align-last:justify}.in p.q{text-indent:0;padding-left:0}
+.in h1{margin:4mm 0 11mm;text-align:center;font:400 22pt/1.3 'Do Hyeon';color:#1f5f7a}.in h1 small{display:block;font-size:11.5pt;color:#c94f3d;margin-bottom:2mm}.sp{display:block;width:100%;height:36mm;object-fit:cover;margin:4mm 0 0}
+.in p.big{text-indent:0;text-align:center;font:400 21pt/1.4 'Do Hyeon';margin:5.5mm 0;color:#b83a2a}
+.br{height:7mm;margin:5mm auto;width:26mm;border-top:.7mm dashed #c94f3d;height:0}
+.note{margin:4.5mm 2mm;padding:3.6mm 5mm 3.6mm 7mm;background:#fff;border:.25mm solid #bcd3dc;border-left:1.1mm solid #c94f3d;font:700 13.8pt/1.58 'Gaegu';color:#24477a}.note.n{color:#8a2d1f;border-left-color:#1f6f8b}.note p{text-indent:0;text-align:left}.note p.from{text-align:right}
+.chat{margin:4.5mm 6mm;padding:4mm;background:#b9d5de;border-radius:3mm;font:10.2pt/1.45 'Do Hyeon'}.chat p{text-indent:0;text-align:left;width:fit-content;max-width:92%;margin:0 0 2mm;padding:1.4mm 3mm;background:#fff;border-radius:.6mm 2.6mm 2.6mm 2.6mm}.chat p:last-child{margin:0}.chat b{display:block;font-weight:400;font-size:8pt;color:#55727e}
+.title{position:absolute;left:0;right:0;text-align:center;font:400 44pt/1.12 'Do Hyeon'}
+.toc{font-family:'Do Hyeon'}.toc h2,.end h2{font:400 21pt 'Do Hyeon';color:#1f5f7a;margin:0 0 7mm}.toc div{display:flex;gap:3mm;font-size:12pt;line-height:1;padding:1.2mm 0}.toc i{flex:1;border-bottom:.4mm dotted #b9a893}.toc b{font-weight:400;color:#c94f3d;width:7mm}
+.end p{font-size:10.2pt;line-height:1.85;text-indent:0;margin-bottom:3.4mm}
+</style></head><body><div id="book"></div><script>
+const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},bk=document.getElementById('book');
+let n=0,pg,box,queue=[],toc=[];
+const page=c=>{n++;pg=$('div','pg '+(n%2?'r':'l')+(c?' '+c:''));bk.append(pg);return pg};
+const art=k=>{const p=page('art');p.append(Object.assign(new Image(),{src:`그림/${k}.jpg`,className:'full'}))};
+const fresh=()=>{while(queue.length)art(queue.shift());page();box=$('div','in');pg.append(box,$('div','no',n))};
+const over=()=>box.scrollHeight>box.clientHeight+1;
+// 편지와 대화방은 쪽이 모자라면 나눠 싣는다
+const putBox=(cls,rows)=>{let e=$('div',cls);box.append(e);for(const h of rows){const t=$('div','',h).firstChild;e.append(t);if(over()){t.remove();if(e.children.length<2){e.remove()}fresh();e=$('div',cls);box.append(e);e.append(t)}}};
+const put=e=>{box.append(e);if(over()&&box.children.length>1){e.remove();fresh();box.append(e)}};
+function para(html,cls){const e=$('p',cls,html);box.append(e);if(!over())return;const w=html.split(' ');let lo=0,hi=w.length;while(lo<hi){const m=(lo+hi+1)>>1;e.innerHTML=w.slice(0,m).join(' ');over()?hi=m-1:lo=m}
+  // 줄 끝에서 끊기도록 두 줄 미만이면 통째로 넘김
+  if(lo<1){e.remove();fresh();return para(html,cls)}
+  const H=()=>e.getBoundingClientRect().height;e.innerHTML=w.slice(0,lo).join(' ');const lh=parseFloat(getComputedStyle(e).lineHeight);
+  if(Math.round(H()/lh)<2){e.remove();fresh();return para(html,cls)}
+  e.classList.add('split');fresh();para(w.slice(lo).join(' '),(cls||'')+' cont')}
+async function build(items,toNumber){await document.fonts.ready;
+  const c=page('art');c.append(Object.assign(new Image(),{src:'그림/표지.jpg',className:'full'}));
+  page();{const t=$('div','title','나딤이라고<br>불러 줘');t.style.cssText='top:62mm;color:#1f5f7a;font-size:34pt';const im=Object.assign(new Image(),{src:'그림/sp0.png',className:'sp'});im.style.cssText='position:absolute;top:104mm;left:0';const b=$('div','title','고학년 장편동화');b.style.cssText='top:150mm;font-size:12pt;color:#8a7a6c';pg.append(t,im,b)}
+  const tp=page();const tocBox=$('div','in toc');tp.append(tocBox);art('cast');
+  let ch=0;
+  for(const it of items){
+    if(it.t==='h'){if(box)while(queue.length)art(queue.shift());fresh();ch++;toc.push([ch,it.x,n]);box.append(Object.assign(new Image(),{src:`그림/sp${(ch-1)%8}.png`,className:'sp'}),$('h1','',`<small>${ch}</small>${it.x}`))}
+    else if(it.t==='p')para(it.x);else if(it.t==='big')put($('p','big',it.x));else if(it.t==='br')put($('div','br'));else if(it.t==='art')queue.push(it.x);
+    else if(it.t==='note')putBox('note'+(it.who==='나딤'?' n':''),it.x.map((x,i)=>`<p>${x}</p>`).concat(it.who?[`<p class="from">${it.who}</p>`]:[]));
+    else if(it.t==='chat')putBox('chat',it.x.map(([a,b])=>`<p><b>${a}</b>${b}</p>`))}
+  while(queue.length)art(queue.shift());
+  page();const e=$('div','in end',toNumber);pg.append(e);
+  tocBox.innerHTML='<h2>차례</h2>'+toc.map(([a,b,c])=>`<div><b>${a}</b>${b}<i></i>${c}</div>`).join('');
+  await Promise.all([...document.images].map(i=>i.decode()));return {pages:n,toc,overflow:[...document.querySelectorAll('.in')].filter(b=>b.scrollHeight>b.clientHeight+2).map(b=>[...document.querySelectorAll('.in')].indexOf(b)+':'+(b.scrollHeight-b.clientHeight)+b.textContent.slice(0,20)),short:[...document.querySelectorAll('.in')].map((b,i)=>[i,b.textContent.length,b.closest('.pg').querySelector('.no')?.textContent]).filter(a=>a[1]<70)}}
+</script></body></html>
