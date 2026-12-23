@@ -14,7 +14,7 @@ body{margin:0;background:#fffdf8;color:#2a2522;font:12pt/1.92 'Gowun Batang',ser
 .note{margin:4.5mm 2mm;padding:3.6mm 5mm 3.6mm 7mm;background:#fff;border:.25mm solid #bcd3dc;border-left:1.1mm solid #c94f3d;font:700 13.8pt/1.58 'Gaegu';color:#24477a}.note.n{color:#8a2d1f;border-left-color:#1f6f8b}.note p{text-indent:0;text-align:left}.note p.from{text-align:right}
 .chat{margin:4.5mm 6mm;padding:4mm;background:#b9d5de;border-radius:3mm;font:10.2pt/1.45 'Do Hyeon'}.chat p{text-indent:0;text-align:left;width:fit-content;max-width:92%;margin:0 0 2mm;padding:1.4mm 3mm;background:#fff;border-radius:.6mm 2.6mm 2.6mm 2.6mm}.chat p:last-child{margin:0}.chat b{display:block;font-weight:400;font-size:8pt;color:#55727e}
 .title{position:absolute;left:0;right:0;text-align:center;font:400 44pt/1.12 'Do Hyeon'}
-.toc{font-family:'Do Hyeon'}.toc h2,.end h2{font:400 21pt 'Do Hyeon';color:#1f5f7a;margin:0 0 7mm}.toc div{display:flex;gap:3mm;font-size:12pt;line-height:1;padding:1.2mm 0}.toc i{flex:1;border-bottom:.4mm dotted #b9a893}.toc b{font-weight:400;color:#c94f3d;width:7mm}
+.toc{font-family:'Do Hyeon'}.toc h2,.end h2{font:400 21pt 'Do Hyeon';color:#1f5f7a;margin:0 0 7mm}.toc div{display:flex;gap:3mm;font-size:12pt;line-height:1;padding:2.6mm 0}.toc i{flex:1;border-bottom:.4mm dotted #b9a893}.toc b{font-weight:400;color:#c94f3d;width:7mm}
 .end p{font-size:10.2pt;line-height:1.85;text-indent:0;margin-bottom:3.4mm}
 </style></head><body><div id="book"></div><script>
 const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},bk=document.getElementById('book');
@@ -35,7 +35,7 @@ function para(html,cls){const e=$('p',cls,html);box.append(e);if(!over())return;
 async function build(items,toNumber){await document.fonts.ready;
   const c=page('art');c.append(Object.assign(new Image(),{src:'그림/표지.jpg',className:'full'}));
   page();{const t=$('div','title','나딤이라고<br>불러 줘');t.style.cssText='top:62mm;color:#1f5f7a;font-size:34pt';const im=Object.assign(new Image(),{src:'그림/sp0.png',className:'sp'});im.style.cssText='position:absolute;top:104mm;left:0';const b=$('div','title','고학년 장편동화');b.style.cssText='top:150mm;font-size:12pt;color:#8a7a6c';pg.append(t,im,b)}
-  const tp=page();const tocBox=$('div','in toc');tp.append(tocBox);art('cast');
+  const tp=page();const tocBox=$('div','in toc');tp.append(tocBox);const tp2=page(),toc2=$('div','in toc');tp2.append(toc2);art('cast');
   let ch=0;
   for(const it of items){
     if(it.t==='h'){if(box)while(queue.length)art(queue.shift());fresh();ch++;toc.push([ch,it.x,n]);box.append(Object.assign(new Image(),{src:`그림/sp${(ch-1)%8}.png`,className:'sp'}),$('h1','',`<small>${ch}</small>${it.x}`))}
@@ -43,7 +43,7 @@ async function build(items,toNumber){await document.fonts.ready;
     else if(it.t==='note')putBox('note'+(it.who==='나딤'?' n':''),it.x.map((x,i)=>`<p>${x}</p>`).concat(it.who?[`<p class="from">${it.who}</p>`]:[]));
     else if(it.t==='chat')putBox('chat',it.x.map(([a,b])=>`<p><b>${a}</b>${b}</p>`))}
   while(queue.length)art(queue.shift());
-  page();const e=$('div','in end',toNumber);pg.append(e);
-  tocBox.innerHTML='<h2>차례</h2>'+toc.map(([a,b,c])=>`<div><b>${a}</b>${b}<i></i>${c}</div>`).join('');
+  for(const h of toNumber){page();pg.append($('div','in end',h),$('div','no',n))}
+  const row=([a,b,c])=>`<div><b>${a}</b>${b}<i></i>${c}</div>`,hf=Math.ceil(toc.length/2);tocBox.innerHTML='<h2>차례</h2>'+toc.slice(0,hf).map(row).join('');toc2.innerHTML='<h2>&nbsp;</h2>'+toc.slice(hf).map(row).join('');
   await Promise.all([...document.images].map(i=>i.decode()));return {pages:n,toc,overflow:[...document.querySelectorAll('.in')].filter(b=>b.scrollHeight>b.clientHeight+2).map(b=>[...document.querySelectorAll('.in')].indexOf(b)+':'+(b.scrollHeight-b.clientHeight)+b.textContent.slice(0,20)),short:[...document.querySelectorAll('.in')].map((b,i)=>[i,b.textContent.length,b.closest('.pg').querySelector('.no')?.textContent]).filter(a=>a[1]<70)}}
 </script></body></html>
