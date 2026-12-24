@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지팡이와 주문 프리뷰</title>
+<meta name="claude:search" content="블렌더 코드로 만든 3D 마법 지팡이 35종과 주문 70종을 골라, 마네킹이 상대 마네킹에게 시전하는 모습을 돌려 보는 실시간 프리뷰. 어두운 무대와 벨벳 지팡이 상자 모양의 화면이며, 느린 재생, 카메라 시점, 지팡이 확대, 효과음이 있다. 마법 VFX 뷰어, 3D 지팡이 카탈로그, 주문 시뮬레이터.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root { color-scheme: dark; --bone: #efe3cb; --dim: #cdb3a4; --velvet: #4a1422; --deep: #330c17; --line: #743244; --spell: #ff6a6a; --stage: #0a0708 }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html { background: var(--velvet) }
+body { margin: 0; background: var(--velvet); color: var(--bone); font: 16px/1.5 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; overflow-x: clip; word-break: keep-all }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer; border: 0; background: none; min-height: 44px }
+:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px }
+canvas#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab }
+canvas#view:active { cursor: grabbing }
+
+#app { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100dvh }
+#stage { position: relative; background: var(--stage); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between }
+#stage > div { position: relative; pointer-events: none }
+#stage button, #stage input { pointer-events: auto }
+#wait { position: absolute !important; inset: 0; margin: auto; height: 1.5em; text-align: center; color: var(--dim) }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 20px }
+h1 { margin: 0; font-size: 17px; font-weight: 600 }
+.top p { margin: 2px 0 0; font-size: 14px; color: var(--dim) }
+#hold { display: grid; grid-template-columns: 124px auto; gap: 0 12px; align-items: center; text-align: left; padding: 6px 14px 6px 10px; background: #4a1422d9; border-radius: 6px }
+#hold img { width: 124px; height: 31px; object-fit: contain }
+#hold b { display: block; font-size: 15px; line-height: 1.3 }
+#hold small { font-size: 13px; color: var(--dim) }
+#hold:hover { background: var(--velvet) }
+
+.low { padding: 0 20px 18px }
+.title { text-shadow: 0 2px 18px #000c }
+#sno { margin: 0; font-size: 15px; color: var(--bone) }
+#sname { margin: 0; font: 400 clamp(56px, 8.4vw, 118px)/.86 'East Sea Dokdo', 'IBM Plex Sans KR', cursive; color: var(--spell); white-space: nowrap }
+#ssub { margin: 6px 0 14px; font-size: 17px }
+.look { display: none }
+.inspect .title, .inspect .bar { display: none }
+.inspect .look { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px }
+.look p { margin: 0; max-width: 30em; font-size: 20px; font-weight: 600; line-height: 1.4 }
+.look button { background: var(--bone); color: #2a0a12; font-weight: 700; padding: 0 22px; border-radius: 6px }
+
+.bar { display: grid; gap: 10px }
+.row { display: flex; align-items: center; gap: 12px }
+.wrap { flex-wrap: wrap; gap: 8px 14px }
+#cast { background: var(--bone); color: #2a0a12; font-weight: 700; font-size: 18px; padding: 0 28px; min-height: 52px; border-radius: 6px; flex: none; transition: transform .12s }
+#cast:hover { background: #fff } #cast:active { transform: scale(.96) }
+#seek { flex: 1; appearance: none; background: none; height: 44px; margin: 0; cursor: pointer }
+#seek::-webkit-slider-runnable-track { height: 4px; background: #efe3cb55; border-radius: 2px }
+#seek::-moz-range-track { height: 4px; background: #efe3cb55; border-radius: 2px }
+#seek::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--spell); border: 3px solid var(--bone) }
+#seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--spell); border: 3px solid var(--bone) }
+.seg { display: flex; background: #1b1012d9; border-radius: 6px }
+.seg button, .chip { padding: 0 13px; font-size: 14px; border-radius: 6px; color: var(--dim) }
+.chip { background: #1b1012d9 }
+.seg button:hover, .chip:hover { color: #fff }
+[aria-pressed=true]:is(.seg button, .chip) { color: #2a0a12; background: var(--dim); font-weight: 600 }
+
+#box { background: var(--velvet); display: flex; flex-direction: column; height: 100dvh; box-shadow: inset 14px 0 22px -14px #1a030a }
+.head { padding: 14px 18px 12px }
+[role=tablist] { display: grid; grid-template-columns: 1fr 1fr; background: var(--deep); border-radius: 8px; padding: 4px }
+[role=tab] { font-weight: 600; font-size: 17px; border-radius: 6px; color: var(--dim) }
+[role=tab][aria-selected=true] { background: var(--bone); color: #2a0a12 }
+#find { width: 100%; margin-top: 10px; height: 46px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--deep) }
+#find::placeholder { color: #b99a90 }
+#list { overflow-y: auto; padding: 0 18px 28px; flex: 1; scrollbar-color: var(--line) transparent; scrollbar-width: thin }
+h2 { font-size: 16px; margin: 18px 0 6px; color: var(--bone) }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px }
+.spell { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 9px; align-items: center; text-align: left; padding: 7px 6px; border-radius: 8px }
+.spell canvas { width: 44px; height: 44px; background: #1c070d; border-radius: 50% }
+.spell b { display: block; font-size: 15px; line-height: 1.25 }
+small { font-size: 13px; line-height: 1.3; display: block; color: var(--dim) }
+.spell:hover, .wand:hover { background: #5d1d2e }
+.spell[aria-pressed=true], .wand[aria-pressed=true] { background: var(--bone); color: #2a0a12 }
+.spell[aria-pressed=true] small, .wand[aria-pressed=true] :is(small, p) { color: #6b3a40 }
+.wand { width: 100%; text-align: left; padding: 10px 12px 12px; border-radius: 8px; margin-bottom: 4px }
+.wand img { display: block; width: 100%; height: auto; border-radius: 5px; background: #26090f; margin-bottom: 9px }
+.wand span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+.wand b { font-size: 17px }
+.wand p { margin: 2px 0 0; font-size: 14px; color: var(--dim) }
+#none { padding: 26px 0; color: var(--dim) }
+
+@media (max-width: 899px) {
+  #app { display: block; height: auto }
+  #stage { height: min(78dvh, 760px); position: relative }
+  #box { height: auto; box-shadow: none } #list { overflow: visible }
+  .top { padding: 12px 14px } .top p { display: none }
+  #hold { grid-template-columns: 84px auto; padding: 4px 10px 4px 6px } #hold img { width: 84px; height: 21px }
+  .low { padding: 0 14px 12px } #ssub { margin-bottom: 8px; font-size: 16px }
+  #sname { font-size: clamp(60px, 17vw, 110px) }
+  .wrap { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px; scrollbar-width: none; pointer-events: auto } .wrap > * { flex: none }
+}
+@media (min-width: 560px) and (max-width: 899px) { .grid { grid-template-columns: repeat(3, 1fr) } #wands { display: grid; grid-template-columns: 1fr 1fr; gap: 6px } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="view" aria-label="마네킹 두 개가 선 3D 무대. 끌어서 돌리고, 휠이나 두 손가락으로 확대합니다."></canvas>
+    <p id="wait" role="status">무대를 준비하는 중</p>
+    <div class="top">
+      <div><h1>지팡이와 주문 프리뷰</h1><p>무대를 끌면 돌아갑니다. 스페이스 키로 시전, 좌우 키로 다음 주문.</p></div>
+      <button id="hold" type="button" title="지팡이 가까이 보기"><img id="wthumb" alt=""><span><b id="wname"></b><small id="wsub"></small></span></button>
+    </div>
+    <div class="low">
+      <p id="say" role="status"></p>
+      <div class="title"><p id="sno"></p><p id="sname"></p><p id="ssub"></p></div>
+      <div class="look"><p id="wtrait"></p><button id="back" type="button">무대로 돌아가기</button></div>
+      <div class="bar">
+        <div class="row"><button id="cast" type="button">시전</button><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="시전 장면 위치"></div>
+        <div class="row wrap">
+          <div class="seg" role="group" aria-label="카메라"><button type="button" data-view="show">연출</button><button type="button" data-view="all">전체</button><button type="button" data-view="caster">시전자</button><button type="button" data-view="target">표적</button></div>
+          <div class="seg" role="group" aria-label="재생 속도"><button type="button" data-rate="1">1배</button><button type="button" data-rate="0.5">½배</button><button type="button" data-rate="0.25">¼배</button></div>
+          <button id="auto" class="chip" type="button">70개 이어 보기</button>
+          <button id="dice" class="chip" type="button">무작위</button>
+          <button id="mute" class="chip" type="button">소리 켜짐</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <aside id="box" aria-label="지팡이와 주문 고르기">
+    <div class="head">
+      <div role="tablist"><button id="tab-spell" role="tab" type="button" aria-controls="spells" aria-selected="true">주문 70</button><button id="tab-wand" role="tab" type="button" aria-controls="wands" aria-selected="false">지팡이 35</button></div>
+      <input id="find" type="search" aria-label="목록에서 찾기" autocomplete="off">
+    </div>
+    <div id="list"><div id="spells" role="tabpanel" aria-labelledby="tab-spell"></div><div id="wands" role="tabpanel" aria-labelledby="tab-wand" hidden></div><p id="none" hidden>맞는 항목이 없습니다.</p></div>
+  </aside>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
