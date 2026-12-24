@@ -63,8 +63,8 @@ async function grab(url, kind) {
   if (!r.ok) throw new Error(url + ' ' + r.status);
   const R = r.body.getReader(), parts = [];
   for (;;) { const { done, value } = await R.read(); if (done) break; parts.push(value), bytes.got += value.length, $('wait').textContent = `무대를 준비하는 중 · ${(bytes.got / 1048576).toFixed(1)}MB`; }
-  const b = await new Blob(parts).arrayBuffer();
-  return kind === 'json' ? JSON.parse(new TextDecoder().decode(b)) : b;
+  const j = JSON.parse(await new Blob(parts).text());
+  return kind === 'json' ? j : Uint8Array.from(atob(j.base64), c => c.charCodeAt(0)).buffer;
 }
 const glb = async url => (await loader.parseAsync(await grab(url), '')).scene;
 
@@ -89,7 +89,7 @@ function wear(d, pose, breath = 0) {
 }
 
 async function wandModel(i) {
-  if (!wands.has(i)) wands.set(i, glb(`wands/${String(i + 1).padStart(2, '0')}.glb`).then(s => { const g = new THREE.Group(); g.rotation.x = Math.PI / 2, g.add(s), s.traverse(o => { if (o.isMesh) o.castShadow = true, o.frustumCulled = false; }); const w = new THREE.Group(); w.add(g), w.matrixAutoUpdate = false; return w; }));
+  if (!wands.has(i)) wands.set(i, glb(`wands/${String(i + 1).padStart(2, '0')}.json`).then(s => { const g = new THREE.Group(); g.rotation.x = Math.PI / 2, g.add(s), s.traverse(o => { if (o.isMesh) o.castShadow = true, o.frustumCulled = false; }); const w = new THREE.Group(); w.add(g), w.matrixAutoUpdate = false; return w; }));
   return wands.get(i);
 }
 async function setWand(i, show) {
@@ -306,7 +306,7 @@ function bind() {
 }
 
 async function start(saved = {}) {
-  const [m, c, d] = await Promise.all([grab('data.json', 'json'), grab('clips.bin'), glb('mannequins.glb')]);
+  const [m, c, d] = await Promise.all([grab('data.json', 'json'), grab('clips.json'), glb('mannequins.json')]);
   meta = m, clips = new Clips(m, c);
   dolls = { a: doll(d, 'Caster'), b: doll(d, 'Target') };
   lists(), bind(), fit(), new ResizeObserver(fit).observe(host);

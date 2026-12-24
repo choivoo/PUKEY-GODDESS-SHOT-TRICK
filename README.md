@@ -39,8 +39,7 @@ python  blender/catalog.py --blend out/wands.blend                              
 
 ```
 python tools/py2js.py blender/fx.py web/fx.js      # fx.py 를 고쳤을 때
-python blender/export_web.py web                   # 동작·주문표·마네킹을 고쳤을 때
-python blender/catalog.py --glb web/wands          # 지팡이를 고쳤을 때
+python blender/export_web.py out/web               # 동작·주문표·마네킹
+python blender/catalog.py --glb out/wands          # 지팡이
+node tools/pack_web.mjs out/web out/wands web      # 양자화해서 web/ 의 JSON 으로 묶기
 ```
-
-저장소에 든 GLB 는 위 결과를 `gltf-transform` 으로 양자화해 줄인 것입니다.
