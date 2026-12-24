@@ -35,6 +35,15 @@ python  blender/catalog.py --blend out/wands.blend                              
 | `blender/export_web.py`, `tools/py2js.py` | 웹용 동작·모델·이펙트 코드 내보내기 |
 | `web/` | 프리뷰 페이지 (`engine.js` 리본 렌더러, `sound.js` 합성 효과음) |
 
+### 쇼릴 영상 만들기
+
+```
+python blender/build.py --blend out/reel.blend
+python blender/render.py out/reel.blend out/frames 1 614 --samples 8 --fast
+node   tools/reel_sound.cjs out/reel.json out/reel.wav             # 효과음 (playwright 필요)
+python tools/reel_video.py out/reel.json out/frames out/reel.wav out/reel.mp4 붓글씨.ttf 본문.ttf   # 자막 + 합치기 (Pillow, ffmpeg)
+```
+
 ### 웹 데이터 다시 만들기
 
 ```
