@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 meta, frames, wav, out, brush, body = sys.argv[1:7]
 M = json.load(open(meta))
 F = lambda p, s: ImageFont.truetype(p, s)
-big, mid, small, head = F(brush, 118), F(body, 23), F(body, 19), F(brush, 92)
+big, mid, small, head = F(brush, 118), F(body, 23), F(body, 19), F(brush, 78)
 ease = lambda x: 1 - (1 - max(0, min(1, x))) ** 3
 
 
@@ -33,19 +33,19 @@ def text(im, items, a, dx=0):
     return im
 
 
-p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1280x720', '-r', '30', '-i', '-', '-i', wav, '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1280x720', '-r', '30', '-i', '-', '-i', wav, '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 bone, n = (239, 227, 203), 0
 for f in range(1, M['end'] + 1):
     im, rep = Image.open(f'{frames}/{f:04d}.png').convert('RGBA'), 1
     if f <= M['wall']:
-        im = text(im, [((56, 640), '서른다섯 개의 지팡이', head, bone)], min(ease((f - 34) / 12), (M['wall'] - f) / 8), -24 * (1 - ease((f - 34) / 14)))
+        im = text(im, [((40, 700), '서른다섯 개의 지팡이', head, bone)], min(ease((f - 34) / 12), (M['wall'] - f) / 8), -24 * (1 - ease((f - 34) / 14)))
         im = Image.blend(Image.new('RGBA', im.size, (0, 0, 0, 255)), im, min(1, f / 10))
     else:
         c = next(c for c in reversed(M['cuts']) if f >= c['f0'])
         t, left = c['t0'] + f - c['f0'], c['f0'] + c['t1'] - c['t0'] - f
         rep = 2 if c['H'] < t <= c['H'] + 3 else 1             # 명중 순간을 늘린다
         a = min(ease((t - c['F'] + 2) / 5), left / 6)
-        im = text(im, [((54, 632), c['name'], big, tint(c['c1'])), ((60, 672), c['sub'], mid, bone), ((60, 520), f"{c['school']}  {c['id']}/70   ·   {c['wand']}", small, (205, 179, 164))], a, -30 * (1 - ease((t - c['F'] + 2) / 7)))
+        im = text(im, [((54, 618), c['name'], big, tint(c['c1'])), ((60, 676), c['sub'], mid, bone), ((60, 504), f"{c['school']}  {c['id']}/70   ·   {c['wand']}", small, (205, 179, 164))], a, -30 * (1 - ease((t - c['F'] + 2) / 7)))
         if f > M['end'] - 14:
             im = Image.blend(Image.new('RGBA', im.size, (0, 0, 0, 255)), im, (M['end'] - f) / 14)
     p.stdin.write(im.convert('RGB').tobytes() * rep)
