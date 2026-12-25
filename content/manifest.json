@@ -1,0 +1,194 @@
+[
+ {
+  "slug": "fantasy-last-crown",
+  "title": "마지막 왕관",
+  "category": "fantasy",
+  "chars": 3,
+  "seconds": 29.7,
+  "lines": 6
+ },
+ {
+  "slug": "fantasy-dragon-nanny",
+  "title": "드래곤을 키우는 법",
+  "category": "fantasy",
+  "chars": 2,
+  "seconds": 27.4,
+  "lines": 7
+ },
+ {
+  "slug": "fantasy-moon-library",
+  "title": "달빛 도서관",
+  "category": "fantasy",
+  "chars": 2,
+  "seconds": 29.6,
+  "lines": 6
+ },
+ {
+  "slug": "sf-last-signal",
+  "title": "최후의 신호",
+  "category": "sf",
+  "chars": 3,
+  "seconds": 30.3,
+  "lines": 6
+ },
+ {
+  "slug": "sf-neon-runner",
+  "title": "네온 러너",
+  "category": "sf",
+  "chars": 3,
+  "seconds": 25,
+  "lines": 6
+ },
+ {
+  "slug": "sf-mars-kimchi",
+  "title": "화성 김치 프로젝트",
+  "category": "sf",
+  "chars": 3,
+  "seconds": 30.8,
+  "lines": 7
+ },
+ {
+  "slug": "action-warehouse",
+  "title": "13번 창고",
+  "category": "action",
+  "chars": 2,
+  "seconds": 30,
+  "lines": 7
+ },
+ {
+  "slug": "action-arena-final",
+  "title": "결승전, 마지막 3초",
+  "category": "action",
+  "chars": 3,
+  "seconds": 26.8,
+  "lines": 6
+ },
+ {
+  "slug": "action-snow-blade",
+  "title": "설원의 두 검",
+  "category": "action",
+  "chars": 2,
+  "seconds": 29,
+  "lines": 6
+ },
+ {
+  "slug": "comedy-convenience",
+  "title": "편의점 새벽 3시",
+  "category": "comedy",
+  "chars": 3,
+  "seconds": 28.9,
+  "lines": 7
+ },
+ {
+  "slug": "comedy-meeting",
+  "title": "퇴근 1분 전",
+  "category": "comedy",
+  "chars": 3,
+  "seconds": 27.9,
+  "lines": 7
+ },
+ {
+  "slug": "comedy-space-meeting",
+  "title": "우주 반상회",
+  "category": "comedy",
+  "chars": 8,
+  "seconds": 32.3,
+  "lines": 9
+ },
+ {
+  "slug": "anime-rooftop",
+  "title": "방과 후, 옥상에서",
+  "category": "animation",
+  "chars": 3,
+  "seconds": 23.4,
+  "lines": 6
+ },
+ {
+  "slug": "anime-magical",
+  "title": "마법소녀 은퇴합니다",
+  "category": "animation",
+  "chars": 3,
+  "seconds": 27.8,
+  "lines": 7
+ },
+ {
+  "slug": "anime-pirates",
+  "title": "구름고래 해적단",
+  "category": "animation",
+  "chars": 3,
+  "seconds": 26.3,
+  "lines": 7
+ },
+ {
+  "slug": "duo-elevator",
+  "title": "엘리베이터에 갇힌 두 사람",
+  "category": "drama",
+  "chars": 2,
+  "seconds": 25,
+  "lines": 7
+ },
+ {
+  "slug": "duo-hero-interview",
+  "title": "용사 면접",
+  "category": "comedy",
+  "chars": 2,
+  "seconds": 29.4,
+  "lines": 7
+ },
+ {
+  "slug": "duo-detective",
+  "title": "범인은 냉장고 안에",
+  "category": "movie",
+  "chars": 2,
+  "seconds": 28.5,
+  "lines": 7
+ },
+ {
+  "slug": "duo-moon-farewell",
+  "title": "달까지 가는 전화",
+  "category": "drama",
+  "chars": 2,
+  "seconds": 23.3,
+  "lines": 6
+ },
+ {
+  "slug": "duo-train-ghost",
+  "title": "막차 유령",
+  "category": "movie",
+  "chars": 2,
+  "seconds": 27.1,
+  "lines": 7
+ },
+ {
+  "slug": "pv-astra-code",
+  "title": "아스트라 코드 — 가상 게임 PV",
+  "category": "game_pv",
+  "chars": 3,
+  "seconds": 28.1,
+  "lines": 6
+ },
+ {
+  "slug": "teaser-slime-lord",
+  "title": "슬라임 군주전 — 가상 게임 티저",
+  "category": "game_teaser",
+  "chars": 3,
+  "seconds": 27.9,
+  "lines": 7
+ },
+ {
+  "slug": "meme-ramen-cat",
+  "title": "3분만 기다려",
+  "category": "meme",
+  "chars": 2,
+  "seconds": 18.9,
+  "lines": 5
+ },
+ {
+  "slug": "drama-court",
+  "title": "이의 있습니다!",
+  "category": "drama",
+  "chars": 3,
+  "seconds": 26.5,
+  "lines": 6
+ }
+]

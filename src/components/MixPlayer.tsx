@@ -1,0 +1,27 @@
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { decode, Mixer, unlockAudio, type Voice } from '../lib/audio';
+import { mediaUrl } from '../lib/backend';
+import type { Clip, Recording } from '../lib/types';
+import { Icon, sec, useApp, useMedia } from './ui';
+export type PlayerHandle = { video: HTMLVideoElement; mixer: () => Mixer; play: (from?: number, to?: number) => Promise<void>; stop: () => void; voicesReady: Promise<void> };
+/** 영상 + 녹음 음성을 기기에서 바로 섞어 들려주는 플레이어 */
+export const MixPlayer = forwardRef<PlayerHandle, { clip: Clip; recordings?: Recording[]; extra?: Voice[]; blobs?: Map<string, Blob>; subtitles?: boolean; controls?: boolean; onTime?: (ms: number) => void; highlight?: string; children?: React.ReactNode }>(function MixPlayer({ clip, recordings, extra, blobs, subtitles = true, controls = true, onTime, highlight, children }, ref) {
+  const { toast } = useApp(); const src = useMedia(clip.video_path), poster = useMedia(clip.poster_path); const v = useRef<HTMLVideoElement>(null), mx = useRef<Mixer | null>(null), cache = useRef(new Map<string, AudioBuffer>()), until = useRef<number | null>(null); const [t, setT] = useState(0), [playing, setPlaying] = useState(false), [ar, setAr] = useState('16/9'), [err, setErr] = useState(false), [touched, setTouched] = useState(false);
+  const names = useMemo(() => new Map(clip.characters.map((c) => [c.id, c])), [clip]); const segs = useMemo(() => new Map(clip.segments.map((s) => [s.id, s])), [clip]);
+  const mixer = () => { if (!mx.current) { mx.current = new Mixer(v.current!, clip.audio_mode, clip.segments); if (clip.bgm_path) mediaUrl(clip.bgm_path).then(decode).then((b) => { if (mx.current) { mx.current.bgm = b; if (!v.current?.paused) mx.current.sync(); } }).catch(() => { }); } return mx.current; };
+  const ready = useRef<Promise<void>>(Promise.resolve()); const sig = (recordings ?? []).map((r) => `${r.id}${r.storage_path}${r.offset_ms}${r.gain}${r.effect}`).join();
+  useEffect(() => { let on = true; ready.current = (async () => {
+    const out: Voice[] = []; let miss = 0;
+    await Promise.all((recordings ?? []).map(async (r) => { const s = segs.get(r.segment_id); if (!s) return; let b = cache.current.get(r.storage_path); if (!b) { try { const own = blobs?.get(r.storage_path); b = await decode(own ?? await mediaUrl(r.storage_path, 'recordings')); cache.current.set(r.storage_path, b); } catch { miss++; return; } } out.push({ start_ms: s.start_ms, lead_ms: r.lead_ms, offset_ms: r.offset_ms, gain: r.gain, effect: r.effect, buffer: b }); }));
+    if (!on || !v.current) return; if (miss) toast(`녹음 ${miss}개를 불러오지 못했어요.`, true); const m = mixer(); m.voices = [...out, ...(extra ?? [])]; if (!v.current.paused) m.sync();
+  })(); return () => { on = false; }; }, [sig, extra, segs]); // eslint-disable-line
+  useEffect(() => () => { mx.current?.dispose(); mx.current = null; }, []);
+  useEffect(() => { let raf = 0; const tick = () => { const e = v.current; if (e) { const ms = e.currentTime * 1000; setT(ms); onTime?.(ms); if (until.current != null && ms >= until.current) { e.pause(); until.current = null; } } raf = requestAnimationFrame(tick); }; if (playing) raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf); }, [playing, onTime]);
+  const play = async (from?: number, to?: number) => { const e = v.current!; await unlockAudio(); mixer(); setTouched(true); until.current = to ?? null; if (from != null) e.currentTime = from / 1000; else if (e.ended) e.currentTime = 0; try { await e.play(); } catch (x) { if ((x as any)?.name === 'NotAllowedError') setTouched(false); } };
+  useImperativeHandle(ref, () => ({ get video() { return v.current!; }, mixer, play, stop: () => { until.current = null; v.current?.pause(); }, get voicesReady() { return ready.current; } }));
+  const cap = clip.segments.filter((s) => t >= s.start_ms - 60 && t < s.end_ms + 250);
+  return <div style={{ '--ar': ar } as React.CSSProperties}><div className="player">{src && <video ref={v} src={src} poster={poster || undefined} crossOrigin="anonymous" playsInline preload="auto" onLoadedMetadata={(e) => setAr(`${e.currentTarget.videoWidth}/${e.currentTarget.videoHeight}`)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onSeeked={(e) => setT(e.currentTarget.currentTime * 1000)} onError={() => setErr(true)} onClick={() => controls && (playing ? v.current!.pause() : play())} />}
+    {subtitles && cap.map((s) => { const c = names.get(s.character_id); return <div className="cap" key={s.id} style={{ opacity: highlight && highlight !== s.id ? .55 : 1 }}><b style={{ color: c?.color }}>{c?.name}</b>{s.text}</div>; })}{children}
+    {controls && !playing && !touched && src && !err && <button className="big-play" onClick={() => play()} aria-label="재생"><span><Icon n="play" size={36} fill /></span></button>}{err && <div className="big-play"><p className="notice err">영상을 불러오지 못했어요. 새로고침해 주세요.</p></div>}</div>
+    {controls && <div className="ctl"><button className="icon-btn" aria-label={playing ? '일시정지' : '재생'} onClick={() => playing ? v.current!.pause() : play()}><Icon n={playing ? 'pause' : 'play'} fill={!playing} /></button><input type="range" aria-label="재생 위치" min={0} max={clip.duration_ms} step={50} value={Math.min(t, clip.duration_ms)} onChange={(e) => { until.current = null; if (v.current) v.current.currentTime = +e.target.value / 1000; setT(+e.target.value); }} /><span className="t">{sec(t)} / {sec(clip.duration_ms)}</span></div>}</div>;
+});
