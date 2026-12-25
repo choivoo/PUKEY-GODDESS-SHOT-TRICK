@@ -29,7 +29,7 @@ function Save({ video, title, fail }: { video: NonNullable<RoomProps['room']['vi
   const go = async () => { setBusy(true); try { const url = await mediaUrl(video.storage_path, 'results', name);
     // iOS 는 다운로드 대신 공유 시트의 "비디오 저장"이 사진 앱으로 바로 들어간다.
     if (/iP(hone|ad|od)/.test(navigator.userAgent) && navigator.canShare) { const f = new File([await (await fetch(url)).blob()], name, { type: 'video/mp4' }); if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if ((e as any).name === 'AbortError') return; } } }
-    const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); } catch (e) { fail(e); } finally { setBusy(false); } };
+    const a = document.createElement('a'); a.href = url; document.body.append(a); a.click(); a.remove(); } catch (e) { fail(e); } finally { setBusy(false); } };
   return <button className="btn mint lg full" disabled={busy} onClick={go}>{busy ? '준비 중' : 'MP4 저장'}</button>;
 }
 function Share({ room, meId, act, toast }: RoomProps & { act: (f: () => Promise<unknown>) => void; toast: (m: string) => void }) {

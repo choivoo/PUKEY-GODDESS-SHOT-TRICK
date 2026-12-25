@@ -16,7 +16,7 @@
     "content:seed": "node content/seed.mjs",
     "test:unit": "vitest run tests/unit",
     "test:db": "vitest run tests/integration",
-    "test:e2e": "playwright test"
+    "test:e2e": "node tests/e2e/party.mjs"
   },
   "dependencies": {
     "@fontsource/black-han-sans": "^5.3.1",
