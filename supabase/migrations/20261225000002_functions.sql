@@ -28,6 +28,10 @@ begin
   perform realtime.send(jsonb_build_object('version',v), 'room_changed', 'room:'||p_room::text, true);
 end $$;
 
+-- 잠금 순서 규칙: 방 상태를 바꾸는 모든 함수는 rooms 행을 가장 먼저 잠근다(동시 저장 시 교착 방지).
+create or replace function private.lock_session_room(p_session uuid) returns void language plpgsql security definer set search_path='' as $$
+begin perform 1 from public.rooms where id=(select room_id from public.dubbing_sessions where id=p_session) for update; end $$;
+
 create or replace function private.lock_room(p_room uuid, p_host_only boolean) returns public.rooms
 language plpgsql security definer set search_path='' as $$
 declare r public.rooms; u uuid := private.require_user();
@@ -138,6 +142,7 @@ end $$;
 create or replace function public.heartbeat(p_room uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare u uuid := private.require_user(); was boolean; changed boolean := false; v bigint;
 begin
+  perform 1 from public.rooms where id=p_room and private.is_member(p_room) for update;
   select is_online into was from public.room_members where room_id=p_room and user_id=u and state='active';
   if not found then return jsonb_build_object('error','NOT_MEMBER','now',(extract(epoch from clock_timestamp())*1000)::bigint); end if;
   update public.room_members set last_seen_at=now(), is_online=true where room_id=p_room and user_id=u;
@@ -279,6 +284,7 @@ end $$;
 create or replace function public.delete_recording(p_recording uuid) returns text language plpgsql security definer set search_path='' as $$
 declare u uuid := private.require_user(); x public.recordings; rid uuid;
 begin
+  perform private.lock_session_room((select session_id from public.recordings where id=p_recording and user_id=u));
   delete from public.recordings where id=p_recording and user_id=u returning * into x;
   if not found then raise exception 'NOT_FOUND'; end if;
   select room_id into rid from public.dubbing_sessions where id=x.session_id;
@@ -289,6 +295,7 @@ create or replace function public.tune_recording(p_recording uuid, p_offset int,
 language plpgsql security definer set search_path='' as $$
 declare u uuid := private.require_user(); rid uuid;
 begin
+  perform private.lock_session_room((select session_id from public.recordings where id=p_recording and user_id=u));
   update public.recordings x set offset_ms=p_offset, gain=p_gain, effect=p_effect from public.dubbing_sessions s
    where x.id=p_recording and x.user_id=u and s.id=x.session_id and s.status in ('recording','done','failed') returning s.room_id into rid;
   if rid is null then raise exception 'NOT_FOUND'; end if;
@@ -563,6 +570,7 @@ declare u uuid := private.require_user(); rid uuid;
 begin
   select room_id into rid from public.completed_videos where id=p_video;
   if rid is null or not private.is_member(rid) then raise exception 'NOT_MEMBER'; end if;
+  perform 1 from public.rooms where id=rid for update;
   if p_agree then insert into public.share_consents(video_id,user_id) values (p_video,u) on conflict do nothing;
   else delete from public.share_consents where video_id=p_video and user_id=u; end if;
   perform private.touch(rid);
@@ -578,6 +586,7 @@ create or replace function public.svc_submit_recording(p_user uuid, p_session uu
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare s public.dubbing_sessions; old text; rec uuid;
 begin
+  perform private.lock_session_room(p_session);
   select * into s from public.dubbing_sessions where id=p_session for update;
   if not found or s.status<>'recording' then raise exception 'WRONG_PHASE'; end if;
   if exists(select 1 from public.profiles where id=p_user and banned_until>now()) then raise exception 'BANNED'; end if;
@@ -629,6 +638,7 @@ create or replace function public.svc_claim_job(p_job uuid, p_token text) return
 declare j public.render_jobs; out jsonb;
 begin
   if not private.token_ok(p_job,p_token) then raise exception 'BAD_TOKEN'; end if;
+  perform 1 from public.rooms where id=(select room_id from public.render_jobs where id=p_job) for update;
   update public.render_jobs set status='running', started_at=now() where id=p_job and status='queued' returning * into j;
   if not found then raise exception 'NOT_QUEUED'; end if;
   perform private.touch(j.room_id);
@@ -645,6 +655,7 @@ language plpgsql security definer set search_path='' as $$
 declare j public.render_jobs;
 begin
   if not private.token_ok(p_job,p_token) then raise exception 'BAD_TOKEN'; end if;
+  perform 1 from public.rooms where id=(select room_id from public.render_jobs where id=p_job) for update;
   update public.render_jobs set status=case when p_ok then 'done' else 'failed' end, finished_at=now(), output_path=p_path,
     error_code=case when p_ok then null else left(coalesce(p_code,'RENDER_FAILED'),40) end, error_message=case when p_ok then null else left(p_message,400) end
    where id=p_job and status in ('queued','running') returning * into j;
@@ -680,6 +691,7 @@ create or replace function public.svc_shared_video(p_video uuid) returns jsonb l
 create or replace function public.svc_forget_voice(p_user uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare recs jsonb; vids jsonb; rid uuid;
 begin
+  perform 1 from public.rooms where id in (select v.room_id from public.completed_videos v where p_user=any(v.voice_ids) union select s.room_id from public.recordings x join public.dubbing_sessions s on s.id=x.session_id where x.user_id=p_user) order by id for update;
   select coalesce(jsonb_agg(name),'[]') into recs from storage.objects where bucket_id='recordings' and (storage.foldername(name))[2]=p_user::text;
   with gone as (delete from public.completed_videos v where p_user=any(v.voice_ids) returning v.storage_path)
     select coalesce(jsonb_agg(storage_path),'[]') into vids from gone;
