@@ -5,8 +5,13 @@ ROOT=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,ROOT)
 from Scenes.shots import ORDER,BY; from Audio import score as A
 F=ROOT+"/Final"; SH=[(c.name,round(c.dur*30)/30) for c in ORDER]; st={};t=0
 for n,d in SH: st[n]=t; t+=d
-DUR=t; ENC="-c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -r 30".split()
-def ff(*a): subprocess.run(["ffmpeg","-v","error","-y",*map(str,a)],check=True)
+DUR=t; ENC="-c:v libx264 -preset medium -crf 19 -maxrate 16M -bufsize 32M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -r 30".split()
+def ff(*a):
+    """write to a private temp name, then swap in: a killed or parallel run can never corrupt a deliverable"""
+    o=str(a[-1]); d,b=os.path.split(o); tmp=os.path.join(d,f".{os.getpid()}_{b}")
+    try: subprocess.run(["ffmpeg","-v","error","-y",*map(str,a[:-1]),tmp],check=True); os.replace(tmp,o)
+    finally:
+        if os.path.exists(tmp): os.remove(tmp)
 def lst(names,tag,out,ext="mp4"):
     open(out,"w").write("".join(f"file '{p}'\n" for n in names for p in sorted(glob.glob(f"{ROOT}/Scenes/render_{tag}/{n}.[0-9]*.{ext}"))))
 def joined(n,tag="h"):
@@ -25,7 +30,7 @@ def segaudio(seg,out,start=0.):
 def cut(seg,tagf,out,vf=lambda n:""):
     inp=[];fl=[]
     for i,(n,a,b) in enumerate(seg): inp+=["-ss",f"{a:.4f}","-t",f"{b-a:.4f}","-i",joined(n,tagf(n))]; fl.append(f"[{i}:v]{vf(n) or 'null'},setsar=1,fps=30[v{i}]")
-    D=sum(b-a for _,a,b in seg); g=";".join(fl)+";"+"".join(f"[v{i}]" for i in range(len(seg)))+f"concat=n={len(seg)}:v=1,fade=t=out:st={D-.8}:d=.8[v]"; w=out+".wav"; segaudio(seg,w); ff(*inp,"-i",w,"-filter_complex",g,"-map","[v]","-map",f"{len(seg)}:a",*ENC,"-c:a","aac","-b:a","256k","-t",f"{D:.4f}",out); os.remove(w)
+    D=sum(b-a for _,a,b in seg); g=";".join(fl)+";"+"".join(f"[v{i}]" for i in range(len(seg)))+f"concat=n={len(seg)}:v=1,fade=t=out:st={D-.8}:d=0.8[v]"; w=out+".wav"; segaudio(seg,w); ff(*inp,"-i",w,"-filter_complex",g,"-map","[v]","-map",f"{len(seg)}:a",*ENC,"-c:a","aac","-b:a","256k","-t",f"{D:.4f}",out); os.remove(w)
 def main():
     l=ROOT+"/Scenes/main.txt"; lst([n for n,_ in SH],"h",l); ff("-f","concat","-safe",0,"-i",l,"-i",ROOT+"/Audio/main.wav","-map","0:v","-map","1:a",*ENC,"-c:a","aac","-b:a","320k",F+"/PROJECT_WIZARD_FINAL.mp4"); os.remove(l)
 def r(x): return round(x*30)/30

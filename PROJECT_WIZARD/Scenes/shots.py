@@ -398,7 +398,7 @@ class Arrival(Duel):
         s.e.draw(S_,t); I=s.layer(I,S_)
         for t1,v,am in ((1.18,2100,70),(9.02,1500,120)):
             if 0<t-t1<1.1: I=distort(I,C,(t-t1)*v*U,120*U,am*U*(1-(t-t1)/1.1))
-        I=I+V(1,.85,.6)*3.2*math.exp(-(t-1.18)*7); return I+V(1,.93,.82)*7*ss(9.5,10.45,t)
+        I=I+V(1,.85,.6)*3.2*math.exp(-(t-1.18)*7); return I+V(1,.93,.82)*7*ss(9.9,10.6,t)**2.5
 # ------------------------------------------------------------- ending
 class End(Shot):
     name="22_end";dur=10.5;cutout=1.4
@@ -408,8 +408,9 @@ class End(Shot):
         for i,c in enumerate(s.or_):
             x=W/2+(i-1)*W*(.17 if not s.v else .26); y=H*.30+14*U*math.sin(t*1.3+i*1.7); g=ss(.8+i*.35,2.+i*.35,t)*(1-ss(8.6,9.6,t)); L.append(((x,y),np.asarray(c)*1.5*g,320*U)); A+=Orb(W,H,(x,y),8*U,c,(1,1,1),g*1.1)
         I=s.h.frame(s.cam(t,1.18,1.),L,.36*(1-.45*ss(2,4,t))); I=ground(s,I,t,(W/2,H*.4),(1,.6,.3),700*U); s.e.draw(A,t,gain=.9); I=s.layer(I,A)
+        yy,xx=np.mgrid[0:H,0:W].astype(F); I=I*(1-.75*ss(1.3,2.,t)*np.exp(-((xx-W/2)/(W*(.27 if not s.v else .5)))**2-((yy-H*.53)/(H*.15))**2))[...,None]
         I=draw_text(I,"세 개의 지팡이. 한 명의 마법사.",H*.47,46*U,t,1.6,4.7,(1,.86,.62),KR,7*U,.5); I=draw_text(I,"PROJECT WIZARD",H*.47,(104 if not s.v else 84)*U,t,5.0,10.2,(1,.74,.36),"CinzelDecorative-Bold.ttf",8*U,1.)
         I=draw_text(I,"FAN-MADE SHORT FILM",H*.60,28*U,t,5.7,10.2,(.85,.8,.72),track=10*U,glow=.3); I=draw_text(I,"비공식 팬메이드 영상 · 모든 마법은 코드로 제작된 특수효과입니다",H*.665,24*U,t,6.1,10.2,(.7,.7,.72),KR,3*U,.2,sweep=False)
-        return I+V(1,.93,.82)*7*(1-ss(0,1.1,t))
+        return I+V(1,.93,.82)*7*max(0.,1-t/.85)**4
 ORDER=[Open,Room,BoxA,BoxB,BoxC,Lumos,Title,Ch2,ExpelA,ExpelB,Patronum,StagRun,Stupefy,Incendio,Bombarda,Protego,Ch3,Avada,Crucio,Imperio,DarkLord,Ch4,Firestorm,Elements,Ch5,Duel,CloseV,CloseH,Arrival,End]
 BY={c.name:c for c in ORDER}
