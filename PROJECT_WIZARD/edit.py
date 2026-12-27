@@ -50,7 +50,7 @@ def spells():
     import scipy.io.wavfile as wf; os.makedirs(F+"/Spells",exist_ok=True)
     for n,d in SH:
         if BY[n].title or n in("03_lumos","08_stag","19_duel"):
-            w=f"{F}/Spells/{n}.wav"; ff("-ss",st[n],"-t",d,"-i",ROOT+"/Audio/main.wav","-af",f"afade=t=in:d=.03,afade=t=out:st={d-.25}:d=.25",w); ff("-i",joined(n),"-i",w,"-map","0:v","-map","1:a","-c:v","libx264","-preset","veryfast","-crf","17","-c:a","aac","-b:a","224k","-movflags","+faststart",f"{F}/Spells/{n}.mp4"); os.remove(w)
+            w=f"{F}/Spells/{n}.wav"; ff("-ss",st[n],"-t",d,"-i",ROOT+"/Audio/main.wav","-af",f"afade=t=in:d=0.03,afade=t=out:st={d-.25}:d=0.25",w); ff("-i",joined(n),"-i",w,"-map","0:v","-map","1:a","-c:v","libx264","-preset","veryfast","-crf","17","-c:a","aac","-b:a","224k","-movflags","+faststart",f"{F}/Spells/{n}.mp4"); os.remove(w)
 def alpha():
     """transparent VFX sources: ProRes 4444 .mov per spell"""
     os.makedirs(F+"/VFX_Alpha",exist_ok=True)
