@@ -1,0 +1,10 @@
+numpy
+scipy
+opencv-python-headless
+pillow
+numba
+moderngl
+# Blender backgrounds / stag only (separate venv recommended):
+# bpy
+# Person mattes: Robust Video Matting ONNX model + onnxruntime
+onnxruntime

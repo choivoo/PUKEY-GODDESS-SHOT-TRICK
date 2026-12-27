@@ -1,0 +1,16 @@
+# personal footage & anything showing the performer (repo is public)
+Input_Photos/*
+Analysis/norm
+Masks/*
+!Masks/make_mattes.py
+Audio/src
+Audio/*.wav
+Scenes/render_*
+Scenes/*.txt
+Final/*
+Preview/*
+# derived / bulky
+__pycache__/
+*.part.*
+# large renders, regenerate with Blender/hall.py (see README)
+Scenes/bg/

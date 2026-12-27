@@ -1,0 +1,353 @@
+{
+ "id": "P03",
+ "file": "2915ccbd-20261227_120939.mp4",
+ "sha256": "2a2df59005a2ebc2354e80e6e7a82b9c03a0d2325b1608a8dc1c5094ea4a73b9",
+ "role": "Harry",
+ "wand": "Harry",
+ "spell": "Expelliarmus",
+ "width": 1920,
+ "height": 1080,
+ "codec": "hevc",
+ "fps": "9652500/343697",
+ "transfer": "arib-std-b67",
+ "duration": 15.274438,
+ "has_audio": true,
+ "display_width": 1080,
+ "display_height": 1920,
+ "note": "width/height are the coded size; display_* is after the rotation flag, and all coordinates use it",
+ "frames_30fps": 458,
+ "samples": [
+  {
+   "frame": 0,
+   "luma": 145.8,
+   "sharpness": 95.7,
+   "person_bbox": [
+    0,
+    76,
+    1074,
+    1918
+   ],
+   "person_coverage": 0.36
+  },
+  {
+   "frame": 19,
+   "luma": 145.3,
+   "sharpness": 68.7,
+   "motion": 32.19,
+   "person_bbox": [
+    0,
+    132,
+    867,
+    1918
+   ],
+   "person_coverage": 0.325
+  },
+  {
+   "frame": 38,
+   "luma": 147.4,
+   "sharpness": 101.7,
+   "motion": 29.15,
+   "person_bbox": [
+    0,
+    385,
+    886,
+    1918
+   ],
+   "person_coverage": 0.3
+  },
+  {
+   "frame": 57,
+   "luma": 141.4,
+   "sharpness": 116.7,
+   "motion": 13.59,
+   "person_bbox": [
+    0,
+    354,
+    927,
+    1918
+   ],
+   "person_coverage": 0.335
+  },
+  {
+   "frame": 76,
+   "luma": 149.3,
+   "sharpness": 67.3,
+   "motion": 27.58,
+   "person_bbox": [
+    66,
+    307,
+    859,
+    1918
+   ],
+   "person_coverage": 0.293
+  },
+  {
+   "frame": 95,
+   "luma": 165.4,
+   "sharpness": 115.2,
+   "motion": 37.88,
+   "person_bbox": [
+    295,
+    259,
+    813,
+    1470
+   ],
+   "person_coverage": 0.164
+  },
+  {
+   "frame": 114,
+   "luma": 170.0,
+   "sharpness": 117.6,
+   "motion": 22.43,
+   "person_bbox": [
+    361,
+    444,
+    744,
+    1437
+   ],
+   "person_coverage": 0.097
+  },
+  {
+   "frame": 133,
+   "luma": 166.4,
+   "sharpness": 133.9,
+   "motion": 13.89,
+   "person_bbox": [
+    417,
+    543,
+    700,
+    1377
+   ],
+   "person_coverage": 0.069
+  },
+  {
+   "frame": 152,
+   "luma": 157.1,
+   "sharpness": 133.3,
+   "motion": 15.77,
+   "person_bbox": [
+    393,
+    567,
+    742,
+    1399
+   ],
+   "person_coverage": 0.072
+  },
+  {
+   "frame": 171,
+   "luma": 133.2,
+   "sharpness": 138.2,
+   "motion": 30.4,
+   "person_bbox": [
+    156,
+    549,
+    634,
+    1459
+   ],
+   "person_coverage": 0.091
+  },
+  {
+   "frame": 190,
+   "luma": 127.7,
+   "sharpness": 166.3,
+   "motion": 8.46,
+   "person_bbox": [
+    147,
+    523,
+    600,
+    1441
+   ],
+   "person_coverage": 0.085
+  },
+  {
+   "frame": 209,
+   "luma": 128.4,
+   "sharpness": 147.4,
+   "motion": 4.17,
+   "person_bbox": [
+    177,
+    505,
+    621,
+    1414
+   ],
+   "person_coverage": 0.086
+  },
+  {
+   "frame": 228,
+   "luma": 144.9,
+   "sharpness": 143.5,
+   "motion": 17.99,
+   "person_bbox": [
+    172,
+    504,
+    622,
+    1410
+   ],
+   "person_coverage": 0.089
+  },
+  {
+   "frame": 247,
+   "luma": 153.7,
+   "sharpness": 155.8,
+   "motion": 9.28,
+   "person_bbox": [
+    174,
+    508,
+    616,
+    1410
+   ],
+   "person_coverage": 0.087
+  },
+  {
+   "frame": 266,
+   "luma": 155.9,
+   "sharpness": 160.7,
+   "motion": 3.1,
+   "person_bbox": [
+    174,
+    507,
+    615,
+    1410
+   ],
+   "person_coverage": 0.086
+  },
+  {
+   "frame": 285,
+   "luma": 156.7,
+   "sharpness": 157.0,
+   "motion": 4.37,
+   "person_bbox": [
+    172,
+    477,
+    643,
+    1407
+   ],
+   "person_coverage": 0.091
+  },
+  {
+   "frame": 304,
+   "luma": 160.0,
+   "sharpness": 162.9,
+   "motion": 7.4,
+   "person_bbox": [
+    159,
+    441,
+    645,
+    1467
+   ],
+   "person_coverage": 0.098
+  },
+  {
+   "frame": 323,
+   "luma": 149.3,
+   "sharpness": 115.8,
+   "motion": 18.79,
+   "person_bbox": [
+    0,
+    228,
+    591,
+    1471
+   ],
+   "person_coverage": 0.167
+  },
+  {
+   "frame": 342,
+   "luma": 110.0,
+   "sharpness": 72.2,
+   "motion": 42.0,
+   "person_bbox": [
+    0,
+    0,
+    831,
+    1918
+   ],
+   "person_coverage": 0.426
+  },
+  {
+   "frame": 361,
+   "luma": 85.9,
+   "sharpness": 63.9,
+   "motion": 47.07,
+   "person_bbox": [
+    0,
+    0,
+    1078,
+    1918
+   ],
+   "person_coverage": 0.702
+  },
+  {
+   "frame": 380,
+   "luma": 92.3,
+   "sharpness": 61.3,
+   "motion": 41.72,
+   "person_bbox": [
+    0,
+    0,
+    1078,
+    1918
+   ],
+   "person_coverage": 0.734
+  },
+  {
+   "frame": 399,
+   "luma": 90.8,
+   "sharpness": 12.4,
+   "motion": 34.35,
+   "person_bbox": [
+    0,
+    0,
+    1078,
+    1918
+   ],
+   "person_coverage": 0.704
+  },
+  {
+   "frame": 418,
+   "luma": 152.8,
+   "sharpness": 3.9,
+   "motion": 87.69,
+   "person_bbox": [
+    0,
+    522,
+    1078,
+    1918
+   ],
+   "person_coverage": 0.425
+  },
+  {
+   "frame": 437,
+   "luma": 151.9,
+   "sharpness": 11.7,
+   "motion": 65.21,
+   "person_bbox": [
+    0,
+    438,
+    1078,
+    1918
+   ],
+   "person_coverage": 0.52
+  },
+  {
+   "frame": 456,
+   "luma": 103.4,
+   "sharpness": 38.9,
+   "motion": 66.14,
+   "person_bbox": [
+    0,
+    34,
+    1078,
+    1918
+   ],
+   "person_coverage": 0.78
+  }
+ ],
+ "wand_track": {
+  "file": "Tracking/P03.json",
+  "format": "frame:[tip_x,tip_y,grip_x,grip_y] px",
+  "first": 130,
+  "last": 310,
+  "frames": 181,
+  "hand_verified_keys": 17
+ }
+}

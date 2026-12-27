@@ -1,0 +1,170 @@
+{
+ "id": "P01",
+ "file": "a571369a-20261227_120614.mp4",
+ "sha256": "70c3ea821c8b21a02d1af9a718f71c19109aa1fb52a29d3e82785c07a4a056d3",
+ "role": "Opening",
+ "wand": null,
+ "spell": "opening room / wand boxes",
+ "width": 1920,
+ "height": 1080,
+ "codec": "hevc",
+ "fps": "1449000/48283",
+ "transfer": "arib-std-b67",
+ "duration": 10.731792,
+ "has_audio": true,
+ "display_width": 1080,
+ "display_height": 1920,
+ "note": "width/height are the coded size; display_* is after the rotation flag, and all coordinates use it",
+ "frames_30fps": 322,
+ "samples": [
+  {
+   "frame": 0,
+   "luma": 161.3,
+   "sharpness": 278.1
+  },
+  {
+   "frame": 13,
+   "luma": 161.2,
+   "sharpness": 290.8,
+   "motion": 8.51
+  },
+  {
+   "frame": 26,
+   "luma": 161.0,
+   "sharpness": 290.6,
+   "motion": 8.94
+  },
+  {
+   "frame": 39,
+   "luma": 160.8,
+   "sharpness": 285.1,
+   "motion": 8.02
+  },
+  {
+   "frame": 52,
+   "luma": 160.2,
+   "sharpness": 280.0,
+   "motion": 7.09
+  },
+  {
+   "frame": 65,
+   "luma": 159.9,
+   "sharpness": 296.2,
+   "motion": 4.24
+  },
+  {
+   "frame": 78,
+   "luma": 160.6,
+   "sharpness": 285.0,
+   "motion": 8.23
+  },
+  {
+   "frame": 91,
+   "luma": 161.3,
+   "sharpness": 276.8,
+   "motion": 8.75
+  },
+  {
+   "frame": 104,
+   "luma": 160.9,
+   "sharpness": 278.7,
+   "motion": 8.65
+  },
+  {
+   "frame": 117,
+   "luma": 160.6,
+   "sharpness": 282.3,
+   "motion": 7.13
+  },
+  {
+   "frame": 130,
+   "luma": 159.8,
+   "sharpness": 285.9,
+   "motion": 6.73
+  },
+  {
+   "frame": 143,
+   "luma": 158.0,
+   "sharpness": 279.4,
+   "motion": 9.56
+  },
+  {
+   "frame": 156,
+   "luma": 157.2,
+   "sharpness": 300.5,
+   "motion": 9.23
+  },
+  {
+   "frame": 169,
+   "luma": 157.2,
+   "sharpness": 311.7,
+   "motion": 7.18
+  },
+  {
+   "frame": 182,
+   "luma": 157.0,
+   "sharpness": 313.9,
+   "motion": 4.81
+  },
+  {
+   "frame": 195,
+   "luma": 156.5,
+   "sharpness": 311.3,
+   "motion": 5.67
+  },
+  {
+   "frame": 208,
+   "luma": 155.9,
+   "sharpness": 311.5,
+   "motion": 6.02
+  },
+  {
+   "frame": 221,
+   "luma": 155.5,
+   "sharpness": 311.1,
+   "motion": 5.88
+  },
+  {
+   "frame": 234,
+   "luma": 155.4,
+   "sharpness": 320.6,
+   "motion": 5.35
+  },
+  {
+   "frame": 247,
+   "luma": 154.7,
+   "sharpness": 321.3,
+   "motion": 6.61
+  },
+  {
+   "frame": 260,
+   "luma": 154.5,
+   "sharpness": 326.0,
+   "motion": 5.86
+  },
+  {
+   "frame": 273,
+   "luma": 154.5,
+   "sharpness": 328.8,
+   "motion": 5.48
+  },
+  {
+   "frame": 286,
+   "luma": 154.5,
+   "sharpness": 324.8,
+   "motion": 4.84
+  },
+  {
+   "frame": 299,
+   "luma": 154.7,
+   "sharpness": 325.4,
+   "motion": 5.5
+  },
+  {
+   "frame": 312,
+   "luma": 152.3,
+   "sharpness": 327.2,
+   "motion": 12.31
+  }
+ ]
+}

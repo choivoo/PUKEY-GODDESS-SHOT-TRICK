@@ -1,0 +1,12 @@
+{"quality":{"LOW":{"w":1280,"h":720,"fps":30,"particles":0.5},"HIGH":{"w":1920,"h":1080,"fps":30,"particles":1.0},"ULTRA":{"w":2560,"h":1440,"fps":30,"particles":1.6}},
+"spells":{
+"lumos":{"color":[0.75,0.88,1.0],"hot":[1,1,1],"intensity":2.2,"radius":330,"particles":500},
+"expelliarmus":{"color":[1.0,0.10,0.04],"hot":[1.0,0.72,0.55],"speed":4.2,"width":15,"turbulence":3.2,"particles":1500,"light":2.6},
+"patronum":{"color":[0.30,0.62,1.0],"hot":[0.85,0.95,1.0],"particles":2600,"light":2.4},
+"protego":{"color":[0.22,0.52,1.0],"hot":[0.85,0.95,1.0],"radius":560,"particles":900,"light":1.6},
+"avada":{"color":[0.06,1.0,0.16],"hot":[0.75,1.0,0.75],"speed":4.6,"width":17,"turbulence":5.0,"particles":1600,"light":2.6},
+"dark":{"color":[0.10,0.75,0.18],"smoke":[0.012,0.016,0.014],"particles":1100,"light":1.5},
+"firestorm":{"radius":430,"spin":2.6,"power":1.35,"particles":2600,"light":2.8,"tint":[1,1,1]},
+"water":{"radius":205,"color":[0.25,0.6,1.0]},
+"golden":{"color":[1.0,0.58,0.14],"hot":[1,0.9,0.6],"particles":2200},
+"lightning":{"color":[0.45,0.55,1.0],"hot":[0.95,0.97,1],"rate":15,"branches":4}}}

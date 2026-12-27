@@ -1,0 +1,178 @@
+{
+ "id": "P02",
+ "file": "3c2855f9-20261227_120734.mp4",
+ "sha256": "b0377b25d4e7c30a9464406615b681682e6432bce0fe649ccf6639e1155cac3e",
+ "role": "Opening + Lumos",
+ "wand": "Elder, Harry",
+ "spell": "wand boxes, wands, Lumos",
+ "width": 800,
+ "height": 720,
+ "codec": "h264",
+ "fps": "18270000/609139",
+ "transfer": "bt709",
+ "duration": 54.174708,
+ "has_audio": true,
+ "display_width": 720,
+ "display_height": 800,
+ "note": "width/height are the coded size; display_* is after the rotation flag, and all coordinates use it",
+ "frames_30fps": 1624,
+ "samples": [
+  {
+   "frame": 0,
+   "luma": 78.6,
+   "sharpness": 717.8
+  },
+  {
+   "frame": 67,
+   "luma": 76.1,
+   "sharpness": 1081.6,
+   "motion": 24.7
+  },
+  {
+   "frame": 134,
+   "luma": 95.1,
+   "sharpness": 905.9,
+   "motion": 38.59
+  },
+  {
+   "frame": 201,
+   "luma": 90.0,
+   "sharpness": 559.4,
+   "motion": 32.77
+  },
+  {
+   "frame": 268,
+   "luma": 91.2,
+   "sharpness": 541.5,
+   "motion": 30.15
+  },
+  {
+   "frame": 335,
+   "luma": 91.1,
+   "sharpness": 446.4,
+   "motion": 27.33
+  },
+  {
+   "frame": 402,
+   "luma": 86.5,
+   "sharpness": 612.4,
+   "motion": 32.31
+  },
+  {
+   "frame": 469,
+   "luma": 78.0,
+   "sharpness": 220.6,
+   "motion": 29.75
+  },
+  {
+   "frame": 536,
+   "luma": 91.3,
+   "sharpness": 882.3,
+   "motion": 29.31
+  },
+  {
+   "frame": 603,
+   "luma": 86.0,
+   "sharpness": 911.6,
+   "motion": 32.93
+  },
+  {
+   "frame": 670,
+   "luma": 89.0,
+   "sharpness": 742.6,
+   "motion": 30.05
+  },
+  {
+   "frame": 737,
+   "luma": 83.3,
+   "sharpness": 787.9,
+   "motion": 33.51
+  },
+  {
+   "frame": 804,
+   "luma": 71.7,
+   "sharpness": 790.6,
+   "motion": 33.23
+  },
+  {
+   "frame": 871,
+   "luma": 85.4,
+   "sharpness": 807.1,
+   "motion": 39.38
+  },
+  {
+   "frame": 938,
+   "luma": 80.2,
+   "sharpness": 809.6,
+   "motion": 28.62
+  },
+  {
+   "frame": 1005,
+   "luma": 73.8,
+   "sharpness": 629.3,
+   "motion": 43.58
+  },
+  {
+   "frame": 1072,
+   "luma": 81.3,
+   "sharpness": 887.3,
+   "motion": 32.77
+  },
+  {
+   "frame": 1139,
+   "luma": 83.2,
+   "sharpness": 939.2,
+   "motion": 23.7
+  },
+  {
+   "frame": 1206,
+   "luma": 82.2,
+   "sharpness": 809.0,
+   "motion": 36.21
+  },
+  {
+   "frame": 1273,
+   "luma": 73.8,
+   "sharpness": 531.9,
+   "motion": 34.29
+  },
+  {
+   "frame": 1340,
+   "luma": 72.0,
+   "sharpness": 646.0,
+   "motion": 36.36
+  },
+  {
+   "frame": 1407,
+   "luma": 90.5,
+   "sharpness": 12.0,
+   "motion": 30.78
+  },
+  {
+   "frame": 1474,
+   "luma": 80.7,
+   "sharpness": 70.9,
+   "motion": 14.32
+  },
+  {
+   "frame": 1541,
+   "luma": 84.5,
+   "sharpness": 78.0,
+   "motion": 8.39
+  },
+  {
+   "frame": 1608,
+   "luma": 84.8,
+   "sharpness": 100.5,
+   "motion": 7.33
+  }
+ ],
+ "wand_track": {
+  "file": "Tracking/P02.json",
+  "format": "frame:[tip_x,tip_y,grip_x,grip_y] px",
+  "first": 1395,
+  "last": 1615,
+  "frames": 221,
+  "hand_verified_keys": 23
+ }
+}
