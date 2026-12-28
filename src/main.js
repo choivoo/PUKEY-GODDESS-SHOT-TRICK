@@ -15,6 +15,9 @@ const ui = $('ui');
 const video = $('video');
 const stage = new Stage();
 const online = location.protocol.startsWith('http');
+// Netlify 무료 배포는 오른쪽 아래에 배지를 띄운다. 터치를 가리지 않게 그만큼 비워둔다(CSS px)
+const FOOT = location.hostname.endsWith('.netlify.app') || (DEBUG && location.hash === '#foot') ? 62 : 0;
+ui.style.setProperty('--foot', `${FOOT}px`);
 
 let game = null;
 let room = null;
@@ -89,7 +92,8 @@ function playVideoRect() {
   return { x: 0, y: 0, w: innerWidth, h: Math.max(200, Math.round(Math.min(innerHeight * 0.3, (innerWidth * 9) / 16))) };
 }
 function playArea(withVideo) {
-  return (W, H) => {
+  return (W, full) => {
+    const H = full - Math.ceil((FOOT * full) / innerHeight);
     if (!withVideo) return { x: 0, y: 0, w: W, h: H };
     const r = playVideoRect();
     const k = W / innerWidth;
