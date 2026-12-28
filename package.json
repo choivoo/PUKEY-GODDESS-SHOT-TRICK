@@ -1,0 +1,18 @@
+{
+  "name": "dot-beat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "픽셀 코어 엔진으로 만든 도트 리듬 게임",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@hude063/pixelcore": "1.0.0",
+    "peerjs": "1.5.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
